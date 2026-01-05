@@ -12,7 +12,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password = $_POST['password'] ?? '';
         if (!$name || !$email || !$password) { $err = 'All fields required'; }
         else {
-            // Pre-check for existing user by email
             $exists = q('SELECT 1 FROM users WHERE email = ? LIMIT 1', [$email]);
             if ($exists && $exists->num_rows > 0) {
                 $err = 'User already exists';
@@ -24,9 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     log_activity($user_id, 'register');
                     $msg = 'Registration successful. You can now login.';
                 } else {
-                    // Handle possible duplicate key or other DB errors
                     $errno = db()->errno ?? 0;
-                    if ($errno == 1062) { // duplicate key
+                    if ($errno == 1062) {
                         $err = 'User already exists';
                     } else {
                         $err = 'An error occurred. Please try again.';
@@ -43,7 +41,7 @@ $captcha = captcha_generate();
 <head>
   <meta charset="utf-8"><title>Register</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/anonymous-platform/assets/tailwind.css">
+  <link rel="stylesheet" href="/anonymous-platform-for-voting-auction/assets/tailwind.css">
 </head>
 <body>
 <div class="container">
@@ -64,7 +62,7 @@ $captcha = captcha_generate();
       <input type="hidden" name="captcha_id" value="<?php echo htmlspecialchars($captcha['id']); ?>">
     </div>
     <button class="btn btn-primary" type="submit">Register</button>
-    <a class="btn" href="/anonymous-platform/login.php">Login</a>
+    <a class="btn" href="/anonymous-platform-for-voting-auction/login.php">Login</a>
   </form>
 </div>
 </body>

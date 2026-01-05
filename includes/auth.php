@@ -14,7 +14,7 @@ function current_user() {
 
 function require_login() {
     if (!current_user()) {
-        header('Location: /anonymous-platform/login.php');
+        header('Location: /anonymous-platform-for-voting-auction/login.php');
         exit;
     }
 }
@@ -46,12 +46,10 @@ function log_activity($user_id, $action, $details = null) {
 }
 
 function captcha_generate() {
-    // Image-based token captcha
     $id = bin2hex(random_bytes(8));
-    // The value itself will be set by captcha.php when the image is requested.
     return [
         'id' => $id,
-        'image_url' => "/anonymous-platform/captcha.php?t=$id",
+        'image_url' => "/anonymous-platform-for-voting-auction/captcha.php?t=$id",
         'question' => null,
     ];
 }
@@ -67,3 +65,4 @@ function captcha_verify($answer, $id = null) {
     ]);
     return $ok;
 }
+?>

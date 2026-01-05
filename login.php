@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (password_verify($password, $row['password_hash'])) {
                 $_SESSION['user_id'] = (int)$row['id'];
                 log_activity($_SESSION['user_id'], 'login');
-                header('Location: /anonymous-platform/index.php');
+                header('Location: /anonymous-platform-for-voting-auction/index.php');
                 exit;
             }
         }
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="utf-8"><title>Login</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/anonymous-platform/assets/tailwind.css">
+  <link rel="stylesheet" href="/anonymous-platform-for-voting-auction/assets/tailwind.css">
 </head>
 <body>
 <div class="container">
@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <input type="hidden" name="captcha_id" value="<?php echo htmlspecialchars($captcha['id']); ?>">
     </div>
     <button class="btn btn-primary" type="submit">Login</button>
-    <a class="btn" href="/anonymous-platform/register.php">Register</a>
+    <a class="btn" href="/anonymous-platform-for-voting-auction/register.php">Register</a>
   </form>
 </div>
 </body>

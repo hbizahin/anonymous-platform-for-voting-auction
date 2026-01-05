@@ -12,5 +12,9 @@ $cur = q('SELECT MAX(amount) AS max_amount FROM bids WHERE auction_id = ?', [$au
 $max = 0; if ($cur && $cur->num_rows) { $row = $cur->fetch_assoc(); $max = (float)($row['max_amount'] ?? 0); }
 if ($amount <= $max) { echo 'Bid must be higher than current highest bid.'; exit; }
 $ok = q('INSERT INTO bids (auction_id, user_id, amount) VALUES (?, ?, ?)', [$auction_id, $u['id'], $amount]);
-if ($ok === true) { log_activity($u['id'], 'bid_placed', 'auction_id=' . $auction_id . ', amount=' . $amount); header('Location: /anonymous-platform/auction/auctions.php'); exit; }
+if ($ok === true) { 
+    log_activity($u['id'], 'bid_placed', 'auction_id=' . $auction_id . ', amount=' . $amount); 
+    header('Location: /anonymous-platform-for-voting-auction/auction/auctions.php'); 
+    exit; 
+}
 echo 'Failed to place bid';
