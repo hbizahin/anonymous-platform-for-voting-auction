@@ -32,8 +32,10 @@ if ($selected_eid > 0) {
         $total_votes += $votes;
         if ($votes > $max_bar_value) $max_bar_value = $votes;
         if ($votes > $winner_count) {
-            $winner_count = $votes;
-            $winner_name = $row['name'];
+        $winner_count = $votes;
+        $winner_name = $row['name'];
+        } elseif ($votes == $winner_count && $winner_count > 0) {
+          $winner_name .= ' & ' . $row['name']; // Appends the name (e.g., "Tareq & Rumeen")
         }
     }
 }
